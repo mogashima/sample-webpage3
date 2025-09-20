@@ -1,0 +1,194 @@
+@use "sass:color";
+
+$main-color: #1e90ff;
+$dark-color: #222;
+$light-gray: #f9f9f9;
+
+body {
+    font-family: 'Helvetica Neue', sans-serif;
+    margin: 0;
+    color: $dark-color;
+}
+
+.purchase-button {
+    background: $main-color;
+    border: none;
+    padding: 1rem 2rem;
+    color: white;
+    font-size: 1.2rem;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: 0.3s;
+
+    &:hover {
+        background: color.adjust($main-color, $lightness: -10%);
+    }
+}
+
+section.header {
+    text-align: center;
+    padding: 2rem 1rem;
+    background: none;
+
+    h1 {
+        margin: 0;
+        font-family: 'Arial Black', 'Arial Bold', Gadget, sans-serif; // システムフォントで強調
+        font-size: 2.5rem;
+        font-weight: 500;
+        color: #797979;
+        letter-spacing: 2px;
+    }
+}
+
+
+section.hero {
+    position: relative;
+    width: 100%;
+    height: 100vh; // 画面いっぱいに広げる
+    overflow: hidden;
+
+    .hero-image {
+        width: 100%;
+        height: 100%;
+        object-fit: cover; // アスペクト比を保ちながら埋める
+        display: block;
+    }
+
+    .hero-content {
+        position: absolute;
+        top: 40%;
+        left: 40%;
+        transform: translate(-50%, -50%); // 完全中央寄せ
+        text-align: center;
+        color: white;
+        text-shadow: 0 4px 10px rgba(0, 0, 0, 0.6);
+
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+        }
+
+        .mt-small {
+            margin-top: 1em;
+        }
+    }
+}
+
+section.features {
+    background: $light-gray;
+    padding: 4rem 2rem 1rem 2rem;
+    text-align: center;
+
+    h2 {
+        margin-bottom: 2rem;
+        font-size: 2rem;
+    }
+
+    .feature-list {
+        list-style: none; // デフォルトの箇条書きを消す
+        padding: 0;
+        max-width: 24em;
+        margin: 0 auto; // 中央寄せ
+
+        li {
+            position: relative;
+            padding-left: 2.5rem; // チェックマーク分の余白
+            margin: 1rem 0;
+            font-size: 1.2rem;
+            text-align: left;
+
+            &::before {
+                content: "✔"; // 疑似要素でチェックマーク
+                position: absolute;
+                left: 0;
+                top: 0;
+                color: $main-color;
+                font-weight: bold;
+                font-size: 1.5rem;
+                line-height: 1;
+            }
+        }
+    }
+}
+
+section.reviews {
+    background: $light-gray;
+    padding: 1rem 2rem 4rem 2rem;
+    text-align: center;
+
+    h2 {
+        margin-bottom: 2rem;
+        font-size: 2rem;
+    }
+
+    .review-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        justify-content: center;
+    }
+
+    .review-item {
+        background: white;
+        border-radius: 10px;
+        padding: 2rem;
+        width: 280px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        text-align: left;
+        transition: transform 0.3s;
+
+        &:hover {
+            transform: translateY(-5px);
+        }
+
+        .review-text {
+            font-style: italic;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .review-author {
+            display: block;
+            text-align: right;
+            font-size: 0.9rem;
+            color: #666;
+        }
+    }
+}
+
+section.cta {
+    background: none;
+    padding: 3rem 2rem;
+    text-align: center;
+    color: #222; // 黒めの文字
+
+    .cta-content {
+        max-width: 600px;
+        margin: 0 auto;
+
+        h2 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            color: #444; // サブテキストは少し薄めの黒
+        }
+
+    }
+}
+
+
+footer {
+    background: $light-gray;
+    color: black;
+    text-align: center;
+    padding: 1rem;
+}
